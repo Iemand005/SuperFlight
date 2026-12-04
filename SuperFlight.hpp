@@ -24,7 +24,7 @@
 #include <Primitives.hpp>
 #include <components/Drone.hpp>
 #include <physics/PhysicsVehicle.hpp>
-#include <vr/OpenXR.hpp>
+#include <xr/OpenXR.hpp>
 
 #include "ChunkManager.hpp"
 #ifdef FE_HAS_VULKAN
