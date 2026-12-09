@@ -105,6 +105,16 @@ public:
 		Redraw();
 	}
 
+	void UpdateXR(float dt) override
+	{
+		UpdateLoadedChunks();
+		chunkManager->UpdatePausedState(playerCenter_, glm::normalize(glm::vec2(camera->front.x, camera->front.z)));
+		chunkManager->Update(1, GetPhysicsFactory(), scene.get(), playerCenter_, chunkLoadDistance, physicsDistance);
+
+		HandleXRInputs();
+		UpdateControllerCubes(dt);
+	}
+
 	void SetupWorld()
 	{
 		Chunk::landingStrip.enabled = true;
