@@ -199,7 +199,7 @@ public:
 
 	void CreateHandJointCubes()
 	{
-		// constexpr size_t count = static_cast<size_t>(fe::OpenXR::HandJoint::Count);
+		// constexpr size_t count = static_cast<size_t>(fe::xr::OpenXR::HandJoint::Count);
 		// handJointCubes_.reserve(count * 2);
 		// const glm::vec3 colors[2] = {{0.2f, 0.8f, 1.0f}, {1.0f, 0.5f, 0.1f}};
 		// const char *names[2] = {"Left", "Right"};
@@ -214,15 +214,15 @@ public:
 		// 	}
 	}
 
-	void UpdateHandJointCubes(const fe::OpenXR::InputState &input)
+	void UpdateHandJointCubes(const fe::xr::OpenXR::InputState &input)
 	{
 		// if (handJointCubes_.empty() && GetOpenXR().IsHandTrackingSupported())
 		// 	CreateHandJointCubes();
 		// if (handJointCubes_.empty())
 		// 	return;
 
-		// constexpr size_t count = static_cast<size_t>(fe::OpenXR::HandJoint::Count);
-		// const fe::OpenXR::HandState *hands[2] = {&input.leftHand, &input.rightHand};
+		// constexpr size_t count = static_cast<size_t>(fe::xr::OpenXR::HandJoint::Count);
+		// const fe::xr::OpenXR::HandState *hands[2] = {&input.leftHand, &input.rightHand};
 		// for (size_t hand = 0; hand < 2; ++hand)
 		// 	for (size_t joint = 0; joint < count; ++joint)
 		// 	{
@@ -245,7 +245,7 @@ public:
 
 	void HandleXRInputs()
 	{
-		if (GetOpenXR().ConsumeButtonPress(fe::OpenXR::Button::X))
+		if (GetOpenXR().ConsumeButtonPress(fe::xr::OpenXR::Button::X))
 			SpawnSphere();
 	}
 
@@ -261,12 +261,12 @@ public:
 		const glm::vec3 position = base + glm::vec3(0.0f, 1.5f, 0.0f) + forward * 0.8f;
 		auto sphere = AddSphere("XRSphere", {0.3f, 0.85f, 0.45f}, position);
 		grabbable_.push_back(sphere);
-		GetOpenXR().TriggerHaptic(fe::OpenXR::Hand::Left, 0.5f, 0.08f);
+		GetOpenXR().TriggerHaptic(fe::xr::OpenXR::Hand::Left, 0.5f, 0.08f);
 	}
 
-	static fe::OpenXR::Hand XRHand(size_t index)
+	static fe::xr::OpenXR::Hand XRHand(size_t index)
 	{
-		return index == 0 ? fe::OpenXR::Hand::Left : fe::OpenXR::Hand::Right;
+		return index == 0 ? fe::xr::OpenXR::Hand::Left : fe::xr::OpenXR::Hand::Right;
 	}
 
 	void UpdateControllerCubes(float dt)
@@ -279,7 +279,7 @@ public:
 		const bool poseActive[2] = {input.leftGripPoseActive, input.rightGripPoseActive};
 		auto &xr = GetOpenXR();
 		const bool gripDown[2] = {
-			xr.IsGripPressed(fe::OpenXR::Hand::Left), xr.IsGripPressed(fe::OpenXR::Hand::Right)};
+			xr.IsGripPressed(fe::xr::OpenXR::Hand::Left), xr.IsGripPressed(fe::xr::OpenXR::Hand::Right)};
 		const float cubeExtent = 0.08f;
 
 		auto findTouched = [&](const glm::vec3 &pos, float scale) {
@@ -1020,10 +1020,10 @@ public:
 		const char *buttonNames[8] = {"X (left, spawn)", "Y (left)", "A (right)", "B (right)",
 			"Left trigger", "Right trigger", "Left squeeze", "Right squeeze"};
 		const bool buttons[8] = {
-			xr.IsButtonHeld(fe::OpenXR::Button::X), xr.IsButtonHeld(fe::OpenXR::Button::Y),
-			xr.IsButtonHeld(fe::OpenXR::Button::A), xr.IsButtonHeld(fe::OpenXR::Button::B),
-			xr.IsButtonHeld(fe::OpenXR::Button::LeftTrigger), xr.IsButtonHeld(fe::OpenXR::Button::RightTrigger),
-			xr.IsGripPressed(fe::OpenXR::Hand::Left), xr.IsGripPressed(fe::OpenXR::Hand::Right)};
+			xr.IsButtonHeld(fe::xr::OpenXR::Button::X), xr.IsButtonHeld(fe::xr::OpenXR::Button::Y),
+			xr.IsButtonHeld(fe::xr::OpenXR::Button::A), xr.IsButtonHeld(fe::xr::OpenXR::Button::B),
+			xr.IsButtonHeld(fe::xr::OpenXR::Button::LeftTrigger), xr.IsButtonHeld(fe::xr::OpenXR::Button::RightTrigger),
+			xr.IsGripPressed(fe::xr::OpenXR::Hand::Left), xr.IsGripPressed(fe::xr::OpenXR::Hand::Right)};
 		for (size_t i = 0; i < 8; ++i)
 			if (buttons[i])
 				ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), "%s: DOWN", buttonNames[i]);
@@ -1102,7 +1102,7 @@ public:
 	}
 
 private:
-	fe::OpenXR::InputState GetWorldInputState() const
+	fe::xr::OpenXR::InputState GetWorldInputState() const
 	{
 		const glm::vec3 origin = player ? player->state.position : glm::vec3(0.0f);
 		const glm::quat rotation = glm::angleAxis(playerYaw, glm::vec3(0.0f, 1.0f, 0.0f));
