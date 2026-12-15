@@ -862,10 +862,8 @@ public:
 					window->StopMouseCapture();
 				break;
 			case SDL_EVENT_KEY_DOWN:
-				switch (event.key.key)
-				{
 				case SDLK_F11: window->ToggleFullscreen(); break;
-				case SDLK_F3: showDebugUI = !showDebugUI; break;
+				case SDLK_F3: game->ToggleDebugUI(); break;
 				case SDLK_F2: capture(); break;
 				case SDLK_F4: ToggleXR(); break;
 				case SDLK_F: if (mode != Mode::Walking) ExitVehicle(); break;
@@ -1111,7 +1109,6 @@ private:
 
 	enum class Mode { Walking, Drone, Airplane };
 	Mode mode = Mode::Walking;
-	bool showDebugUI = false;
 
 	struct HandRig
 	{
