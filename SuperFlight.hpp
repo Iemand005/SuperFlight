@@ -872,6 +872,7 @@ public:
 				default: break;
 				}
 				break;
+			}
 			default: break;
 			}
 		}
